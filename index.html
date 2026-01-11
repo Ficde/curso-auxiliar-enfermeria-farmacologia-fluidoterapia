@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Farmacología y Fluidoterapia</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Fármaco vs medicamento, principio activo y excipiente, LADME, farmacodinamia, vías de administración, rol del auxiliar y bases de fluidoterapia y desequilibrios hídricos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Efecto terapéutico, colateral y reacciones adversas, factores que modifican la acción de los fármacos, grupos de riesgo, errores y rechazo de medicación, hipovolemia, hipervolemia y tercer espacio.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de reacciones alérgicas, adulto mayor polimedicado, déficit y exceso de volumen, cálculo de goteo, errores de vía, balance hídrico y priorización ante complicaciones de medicación y fluidoterapia.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Identificación segura del paciente, administración oral, técnicas IM/SC/IV/ID, canalización venosa, lavado de manos, registro de medicación, manejo de omisiones y ajustes de goteo en sueroterapia.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+       // ===== ACTIVIDADES: MÓDULO 9 – FARMACOLOGÍA Y FLUIDOTERAPIA ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Fármaco y Medicamento',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'El fármaco es la sustancia químicamente activa', color: 'green' },
+        { text: 'El medicamento es la forma comercial que incluye principio activo y excipientes', color: 'green' },
+        { text: 'Todos los medicamentos tienen un único nombre comercial', color: 'red' },
+        { text: 'El principio activo es responsable del efecto terapéutico', color: 'green' }
+      ],
+      tutor: 'Diferenciá sustancia activa (fármaco/principio activo) de presentación comercial.',
+      explanation: 'El medicamento combina principio activo y excipiente en distintas formas farmacéuticas y nombres comerciales.'
+    },
+    {
+      type: 'checklist',
+      badge: 'LADME',
+      title: 'Farmacocinética (LADME)',
+      instruction: 'Selecciona procesos incluidos en LADME.',
+      items: [
+        { text: 'Liberación del fármaco', correct: true },
+        { text: 'Absorción hacia la circulación', correct: true },
+        { text: 'Distribución por el organismo', correct: true },
+        { text: 'Metabolismo y excreción', correct: true }
+      ],
+      tutor: 'LADME resume el camino del fármaco desde que se administra hasta que se elimina.',
+      explanation: 'La farmacocinética estudia liberación, absorción, distribución, metabolismo y excreción del fármaco.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Farmacodinamia',
+      title: 'Farmacodinamia',
+      instruction: 'Marca en verde enunciados correctos.',
+      items: [
+        { text: 'Estudia efectos bioquímicos y fisiológicos de los fármacos', color: 'green' },
+        { text: 'Analiza mecanismos de acción y relación concentración‑efecto', color: 'green' },
+        { text: 'Es lo mismo que farmacocinética', color: 'red' },
+        { text: 'Se resume como “lo que el fármaco le hace al organismo”', color: 'green' }
+      ],
+      tutor: 'Farmacocinética: lo que el cuerpo hace al fármaco; farmacodinamia: lo que el fármaco hace al cuerpo.',
+      explanation: 'La farmacodinamia describe cómo el fármaco actúa sobre receptores y sistemas produciendo efectos terapéuticos o tóxicos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Seguridad',
+      title: 'Administración Segura',
+      instruction: 'Selecciona los “cinco correctos” clásicos.',
+      items: [
+        { text: 'Fármaco correcto', correct: true },
+        { text: 'Dosis correcta', correct: true },
+        { text: 'Vía correcta', correct: true },
+        { text: 'Hora correcta', correct: true },
+        { text: 'Paciente correcto', correct: true }
+      ],
+      tutor: 'El módulo añade además informar al paciente, valorar alergias y registrar.',
+      explanation: 'La seguridad exige verificar medicamento, dosis, vía, horario e identidad del paciente antes de administrar.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Roles',
+      title: 'Rol del Auxiliar',
+      instruction: 'Marca en verde afirmaciones correctas sobre el rol del auxiliar.',
+      items: [
+        { text: 'La indicación de medicación es exclusiva del médico', color: 'green' },
+        { text: 'El auxiliar solo administra medicación bajo supervisión profesional', color: 'green' },
+        { text: 'Puede indicar o modificar tratamientos por experiencia propia', color: 'red' },
+        { text: 'Debe registrar rechazos y posibles errores de medicación', color: 'green' }
+      ],
+      tutor: 'El módulo es muy enfático en límites legales y de responsabilidad.',
+      explanation: 'El auxiliar no prescribe; administra bajo orden escrita y supervisión, notificando rechazos y errores de inmediato.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Vías',
+      title: 'Vías de Administración',
+      instruction: 'Selecciona vías de administración descritas en el módulo.',
+      items: [
+        { text: 'Oral, sublingual y rectal (enterales)', correct: true },
+        { text: 'Intramuscular, subcutánea e intravenosa (parenterales)', correct: true },
+        { text: 'Inhalatoria (respiratoria)', correct: true },
+        { text: 'Tópica y transdérmica', correct: true }
+      ],
+      tutor: 'Cada vía modifica velocidad de acción, dosis y riesgos.',
+      explanation: 'Las vías se eligen según efecto deseado, rapidez necesaria y características del fármaco y del paciente.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Inyectables',
+      title: 'Ángulo de las Inyecciones',
+      instruction: 'Marca en verde las combinaciones correctas.',
+      items: [
+        { text: 'Intramuscular: 90°', color: 'green' },
+        { text: 'Subcutánea: 45°', color: 'green' },
+        { text: 'Intravenosa periférica: alrededor de 25–45°', color: 'green' },
+        { text: 'Intradérmica: 10–15° solo el bisel', color: 'green' }
+      ],
+      tutor: 'El ángulo se relaciona con la profundidad del tejido al que se apunta.',
+      explanation: 'Cada técnica de inyección usa ángulos y volúmenes específicos para asegurar correcta absorción y seguridad.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fluidoterapia',
+      title: 'Conceptos de Fluidoterapia',
+      instruction: 'Selecciona afirmaciones correctas sobre fluidoterapia.',
+      items: [
+        { text: 'Es una de las terapias más usadas en hospital', correct: true },
+        { text: 'Busca corregir el equilibrio hidroelectrolítico y la volemia', correct: true },
+        { text: 'Incluye administración de soluciones por vía intravenosa', correct: true },
+        { text: 'Siempre es inocua y sin riesgos', correct: false }
+      ],
+      tutor: 'Conectá fluidoterapia con deshidratación, sobrecarga y tercer espacio.',
+      explanation: 'La fluidoterapia corrige déficit o exceso de volumen y electrolitos, pero puede generar hipervolemia o desequilibrios si se usa mal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Desequilibrios',
+      title: 'Desequilibrios Hídricos',
+      instruction: 'Marca en verde la asociación correcta.',
+      items: [
+        { text: 'Hipovolemia: balance hídrico negativo y signos de deshidratación', color: 'green' },
+        { text: 'Hipervolemia: ingurgitación yugular, edema, crepitantes pulmonares', color: 'green' },
+        { text: 'Tercer espacio: líquidos en cavidades como ascitis o quemaduras', color: 'green' },
+        { text: 'Hipovolemia: aumento de peso y diuresis abundante', color: 'red' }
+      ],
+      tutor: 'Usá la tabla de signos clínicos del módulo como referencia.',
+      explanation: 'Los desequilibrios se manifiestan con cambios en piel, mucosas, peso, diuresis, PVC, respiración y circulación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Goteo',
+      title: 'Factor Goteo',
+      instruction: 'Selecciona datos correctos sobre el cálculo de goteo.',
+      items: [
+        { text: 'Macrogotero: 1 cc ≈ 20 gotas', correct: true },
+        { text: 'Microgotero: 1 cc ≈ 60 microgotas', correct: true },
+        { text: 'La velocidad se expresa en gotas/minuto según la orden médica', correct: true },
+        { text: 'Calcular goteo es una tarea irrelevante para enfermería', correct: false }
+      ],
+      tutor: 'El módulo remarcar que el cálculo correcto es una responsabilidad ética.',
+      explanation: 'Conocer el factor gotero permite ajustar el ritmo de infusión según volumen e intervalo prescrito.'
+    }
+  ],
+
+  // ===================== ANÁLISIS =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Efectos',
+      title: 'Efecto, Reacción y Colateral',
+      instruction: 'Explica brevemente la diferencia entre efecto terapéutico, efecto colateral y reacción adversa.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('terapeut') &&
+          (v.includes('secundar') || v.includes('colateral')) &&
+          (v.includes('advers') || v.includes('nociv'))
+        );
+      },
+      tutor: 'Usá como guía los ejemplos de atropina, dopamina y reacciones adversas.',
+      explanation: 'El efecto terapéutico es el deseado, el colateral es secundario pero previsible, y la reacción adversa es nociva, no intencionada y puede requerir suspender el fármaco.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Factores',
+      title: 'Factores que Modifican la Acción',
+      instruction: 'Selecciona factores que alteran la respuesta a un fármaco.',
+      items: [
+        { text: 'Edad, peso y genética', correct: true },
+        { text: 'Enfermedades renales, hepáticas o cardíacas', correct: true },
+        { text: 'Dosis, vía y frecuencia de administración', correct: true },
+        { text: 'Condiciones ambientales y climáticas', correct: true }
+      ],
+      tutor: 'El mismo medicamento no actúa igual en todos los pacientes.',
+      explanation: 'Factores fisiológicos, patológicos, farmacológicos y ambientales modifican eficacia y seguridad de los medicamentos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Grupos especiales',
+      title: 'Poblaciones de Riesgo',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'Embarazadas deben evitar medicación innecesaria por riesgo fetal', color: 'green' },
+        { text: 'Lactantes requieren dosis calculadas por peso y vía adecuada', color: 'green' },
+        { text: 'Adultos mayores suelen necesitar dosis menores y esquemas simples', color: 'green' },
+        { text: 'En adultos mayores la polifarmacia no representa problema', color: 'red' }
+      ],
+      tutor: 'El módulo detalla problemas típicos en adultos mayores (dosis, interacción, suicidio).',
+      explanation: 'Embarazo, infancia y vejez exigen especial cuidado en dosificación, elección de fármacos y educación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Rechazo',
+      title: 'Paciente que Rechaza Medicación',
+      instruction: 'Selecciona motivos posibles que el módulo menciona o ejemplifica.',
+      items: [
+        { text: 'Sabor desagradable o náuseas previas', correct: true },
+        { text: 'Miedo a efectos adversos o alergia conocida', correct: true },
+        { text: 'Motivos religiosos o culturales', correct: true },
+        { text: 'Pensar que “no sirve” o que la orden cambió', correct: true }
+      ],
+      tutor: 'Ningún rechazo debe ignorarse; siempre hay que investigarlo y registrarlo.',
+      explanation: 'Ante rechazo, se exploran razones, se revisan órdenes, se adapta la presentación si es posible y se informa al equipo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Errores',
+      title: 'Manejo de Errores de Medicación',
+      instruction: 'Marca en verde conductas adecuadas ante un error.',
+      items: [
+        { text: 'Informar inmediatamente al médico o enfermero responsable', color: 'green' },
+        { text: 'Observar y registrar efectos en el paciente', color: 'green' },
+        { text: 'Completar el formulario institucional de incidente', color: 'green' },
+        { text: 'Ocultarlo si el paciente parece estar bien', color: 'red' }
+      ],
+      tutor: 'El módulo subraya la transparencia para proteger al paciente.',
+      explanation: 'La notificación temprana permite tomar medidas correctoras y aprender del error para prevenir recurrencias.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Hipovolemia',
+      title: 'Análisis de Hipovolemia',
+      instruction: 'Selecciona datos clínicos coherentes con hipovolemia.',
+      items: [
+        { text: 'Sed intensa y mucosas secas', correct: true },
+        { text: 'Turgor disminuido de la piel', correct: true },
+        { text: 'Hipotensión ortostática y taquicardia débil', correct: true },
+        { text: 'Aumento rápido de peso por retención de líquidos', correct: false }
+      ],
+      tutor: 'Vinculá pérdida de volumen con signos compensatorios.',
+      explanation: 'En déficit de volumen disminuyen peso, llenado vascular y diuresis; se activan mecanismos para mantener presión y perfusión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hipervolemia',
+      title: 'Análisis de Hipervolemia',
+      instruction: 'Marca en verde signos compatibles con hipervolemia.',
+      items: [
+        { text: 'Edemas maleolares y sacros', color: 'green' },
+        { text: 'Ingurgitación yugular', color: 'green' },
+        { text: 'Crepitantes y disnea por congestión pulmonar', color: 'green' },
+        { text: 'Pérdida de peso y oliguria marcada', color: 'red' }
+      ],
+      tutor: 'Pensá en retención de agua y sodio y sobrecarga circulatoria.',
+      explanation: 'El exceso de volumen se manifiesta con aumento de peso, edemas, aumento de PVC, TA y síntomas respiratorios.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Tercer espacio',
+      title: 'Desplazamiento a Tercer Espacio',
+      instruction: 'Selecciona ejemplos correctos.',
+      items: [
+        { text: 'Ascitis por líquido en cavidad peritoneal', correct: true },
+        { text: 'Grandes quemaduras con edema intersticial', correct: true },
+        { text: 'Hemorragias internas en cavidades o articulaciones', correct: true },
+        { text: 'Edema leve maleolar en hipertensión bien controlada', correct: false }
+      ],
+      tutor: 'En el tercer espacio el líquido se “pierde” del compartimento útil.',
+      explanation: 'El tercer espacio implica líquido acumulado donde no participa en el intercambio normal, generando signo de hipovolemia efectiva.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Interacciones',
+      title: 'Riesgo de Interacciones',
+      instruction: 'Marca en verde situaciones de alto riesgo de interacción farmacológica.',
+      items: [
+        { text: 'Adulto mayor con múltiples médicos y tratamientos', color: 'green' },
+        { text: 'Paciente con varios fármacos cardiovasculares y psicotrópicos', color: 'green' },
+        { text: 'Pacientes que usan automedicación y plantas medicinales', color: 'green' },
+        { text: 'Monoterapia simple en persona joven y sana', color: 'yellow' }
+      ],
+      tutor: 'La polifarmacia aumenta la probabilidad de interacciones.',
+      explanation: 'El módulo destaca el riesgo en polimedicados y la importancia de revisar todos los fármacos que toma el paciente.'
+    },
+    {
+      type: 'text',
+      badge: 'Ética',
+      title: 'Responsabilidad Ética',
+      instruction: 'Explica por qué el cálculo correcto de dosis y goteo es un tema ético además de técnico.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('seguridad') ||
+          v.includes('daño') ||
+          v.includes('responsabil') ||
+          v.includes('confianza') ||
+          v.includes('cuidado')
+        );
+      },
+      tutor: 'Ligá el cálculo con la obligación de no dañar y de cuidar.',
+      explanation: 'Un error de cálculo puede provocar sobredosis, infradosis o desequilibrio hídrico, vulnerando el principio de no maleficencia y la confianza del paciente.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Reacción adversa',
+      title: 'Sospecha de Reacción Adversa',
+      instruction: 'Tras una dosis de antibiótico un paciente presenta erupción cutánea y dificultad para respirar. ¿Qué acciones tomarías de inmediato?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('susp') ||
+          v.includes('avisar') ||
+          v.includes('urg') ||
+          v.includes('oxigen') ||
+          v.includes('signos vitales')
+        );
+      },
+      tutor: 'Pensá en anafilaxia: suspender, avisar, ABC y registro.',
+      explanation: 'Se debe suspender el fármaco, avisar urgentemente, valorar ABC, preparar oxígeno y registrar el evento como posible reacción alérgica grave.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Adulto mayor',
+      title: 'Adulto Mayor Polimedicado',
+      instruction: 'Marca en verde señales de problemas con la medicación en adultos mayores.',
+      items: [
+        { text: 'Confusión reciente o caídas desde que inició un nuevo fármaco', color: 'green' },
+        { text: 'Dificultad para entender horarios complejos', color: 'green' },
+        { text: 'Uso de varios prescriptores sin coordinación', color: 'green' },
+        { text: 'Revisión periódica de la medicación por enfermería', color: 'yellow' }
+      ],
+      tutor: 'El módulo da ejemplos concretos de problemas habituales.',
+      explanation: 'Cambios de conducta, caídas y esquemas confusos son pistas de efectos adversos y de falta de adherencia o duplicaciones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Hipovolemia clínica',
+      title: 'Caso de Déficit Volumétrico',
+      instruction: 'Paciente con diarrea y vómitos intensos: selecciona datos que confirman hipovolemia.',
+      items: [
+        { text: 'Sed intensa y mucosas secas', correct: true },
+        { text: 'Disminución de diuresis y orina concentrada', correct: true },
+        { text: 'TA baja y pulso rápido y débil', correct: true },
+        { text: 'Aumento de peso y edemas marcados', correct: false }
+      ],
+      tutor: 'Integra signos, causas y riesgos de shock.',
+      explanation: 'Las pérdidas digestivas abundantes predisponen a hipovolemia con riesgo de shock hipovolémico.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hipervolemia clínica',
+      title: 'Caso de SobreCarga',
+      instruction: 'Marca en verde hallazgos preocupantes en un paciente en sueroterapia.',
+      items: [
+        { text: 'Disnea y crepitantes pulmonares', color: 'green' },
+        { text: 'Aumento rápido de peso y edema periférico', color: 'green' },
+        { text: 'Ingurgitación yugular', color: 'green' },
+        { text: 'Mucosas secas y pliegue cutáneo persistente', color: 'red' }
+      ],
+      tutor: 'Controlar siempre signos de sobrecarga en cardiópatas y renales.',
+      explanation: 'El exceso de líquidos intravenosos puede desencadenar insuficiencia cardíaca congestiva y edema agudo de pulmón.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Goteo práctico',
+      title: 'Orden de Goteo',
+      instruction: 'Orden: 1000 ml en 8 horas con macrogotero. ¿Qué hacés?',
+      items: [
+        { text: 'Calcular gotas/minuto según factor 20 gotas/ml', correct: true },
+        { text: 'Ajustar rueda reguladora al valor calculado', correct: true },
+        { text: 'Verificar periódicamente que el goteo se mantenga', correct: true },
+        { text: 'Aproximar “a ojo” sin cálculo, porque siempre es igual', correct: false }
+      ],
+      tutor: 'Podés luego convertir el cálculo en fórmula en la app.',
+      explanation: 'El cálculo sistemático evita infusiones demasiado rápidas o lentas respecto a lo indicado.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vía equivocada',
+      title: 'Riesgo por Vía Incorrecta',
+      instruction: 'Marca en verde ejemplos de errores de vía potencialmente graves.',
+      items: [
+        { text: 'Inyectar por vía IV un producto etiquetado solo para uso IM', color: 'green' },
+        { text: 'Administrar por vía oral un colirio destinado a uso tópico ocular', color: 'green' },
+        { text: 'Aplicar pomada tópica en piel intacta', color: 'yellow' },
+        { text: 'Usar un comprimido de liberación prolongada triturado en sonda sin indicación', color: 'green' }
+      ],
+      tutor: 'El módulo insiste en leer siempre la etiqueta y respetar la vía.',
+      explanation: 'Cambiar la vía de administración puede alterar drásticamente efecto, toxicidad y seguridad del medicamento.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Balance',
+      title: 'Balance Hídrico Diario',
+      instruction: 'Selecciona elementos necesarios para un balance hídrico correcto.',
+      items: [
+        { text: 'Registrar ingresos por vía oral y parenteral', correct: true },
+        { text: 'Registrar egresos por orina, heces y drenajes', correct: true },
+        { text: 'Considerar pérdidas insensibles en la interpretación', correct: true },
+        { text: 'Registrar solo los sueros, ignorando el resto', correct: false }
+      ],
+      tutor: 'Recordá el esquema de ingresos y egresos del módulo.',
+      explanation: 'El balance hidroelectrolítico orienta el ajuste de fluidoterapia y alerta sobre desequilibrios.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Educación',
+      title: 'Educación al Paciente',
+      instruction: 'Marca en verde mensajes apropiados al explicar medicación oral.',
+      items: [
+        { text: '“Este medicamento es para el dolor, se toma cada 8 horas aunque se sienta mejor”', color: 'green' },
+        { text: '“No cambie la dosis sin hablar con el médico”', color: 'green' },
+        { text: '“Si le cae mal, suspenda por su cuenta sin avisar”', color: 'red' },
+        { text: '“Avise si nota alergia, mareos intensos o cambios raros”', color: 'green' }
+      ],
+      tutor: 'El módulo remarca el rol educativo de enfermería.',
+      explanation: 'La información clara mejora adherencia, seguridad y participación activa del paciente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Rechazo fármaco',
+      title: 'Paciente que Rechaza Inyección',
+      instruction: 'Selecciona respuestas adecuadas.',
+      items: [
+        { text: 'Explorar el motivo del rechazo (dolor, miedo, experiencias previas)', correct: true },
+        { text: 'Revisar la indicación en la orden médica', correct: true },
+        { text: 'Explicar en lenguaje sencillo para qué sirve', correct: true },
+        { text: 'Aplicarla igual sin explicaciones porque “está ordenada”', correct: false }
+      ],
+      tutor: 'Cualquier negativa debe abordarse con respeto y comunicación.',
+      explanation: 'Se debe respetar al paciente, aclarar dudas, adaptar técnica si es posible y notificar al profesional responsable.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Prioridades',
+      title: 'Priorizando Problemas',
+      instruction: 'Marca en verde la situación que requiere atención más inmediata.',
+      items: [
+        { text: 'Paciente con disnea súbita tras iniciar suero rápido', color: 'green' },
+        { text: 'Paciente con leve náusea después de comprimido', color: 'yellow' },
+        { text: 'Paciente que pide aclarar horarios de medicación domiciliaria', color: 'yellow' },
+        { text: 'Paciente con dolor leve bien controlado', color: 'yellow' }
+      ],
+      tutor: 'Hipervolemia aguda y reacciones graves están por encima de molestias leves.',
+      explanation: 'La dificultad respiratoria asociada a fluidoterapia puede indicar sobrecarga aguda y exige evaluación urgente.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Identificación',
+      title: 'Identificación del Paciente',
+      instruction: 'Selecciona prácticas correctas antes de administrar medicación.',
+      items: [
+        { text: 'Verificar pulsera de identificación', correct: true },
+        { text: 'Preguntar “¿Cuál es su nombre?”', correct: true },
+        { text: 'Usar solo el número de cama para identificar', correct: false },
+        { text: 'Verificar que la orden corresponde a ese paciente', correct: true }
+      ],
+      tutor: 'Evitar confusiones entre pacientes es una prioridad.',
+      explanation: 'La identificación activa del paciente disminuye errores de paciente equivocado.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Oral',
+      title: 'Administración Oral',
+      instruction: 'Marca en verde prácticas correctas.',
+      items: [
+        { text: 'Ofrecer agua salvo contraindicación', color: 'green' },
+        { text: 'No triturar comprimidos de liberación prolongada', color: 'green' },
+        { text: 'Verificar si el paciente puede tragar adecuadamente', color: 'green' },
+        { text: 'Dejar todos los blísters sobre la mesa sin supervisar la toma', color: 'red' }
+      ],
+      tutor: 'La forma farmacéutica condiciona cómo se puede administrar.',
+      explanation: 'Algunas formas no deben triturarse; la supervisión asegura que el paciente reciba la dosis completa.'
+    },
+    {
+      type: 'checklist',
+      badge: 'IM',
+      title: 'Técnica Intramuscular',
+      instruction: 'Selecciona pasos correctos de la inyección IM.',
+      items: [
+        { text: 'Elegir zona segura (glúteo superior externo, deltoides, vasto lateral)', correct: true },
+        { text: 'Desinfectar la piel y dejar secar', correct: true },
+        { text: 'Introducir la aguja a 90° y aspirar suavemente', correct: true },
+        { text: 'Inyectar rápido y brusco para que duela menos', correct: false }
+      ],
+      tutor: 'El volumen máximo y la elección del sitio dependen de la edad y masa muscular.',
+      explanation: 'La técnica adecuada reduce dolor, evita lesiones vasculonerviosas y asegura correcta absorción.'
+    },
+    {
+      type: 'traffic',
+      badge: 'SC',
+      title: 'Técnica Subcutánea',
+      instruction: 'Marca en verde prácticas correctas.',
+      items: [
+        { text: 'Hacer pliegue cutáneo en zona seleccionada', color: 'green' },
+        { text: 'Pinchar a 45° con bisel hacia arriba', color: 'green' },
+        { text: 'No masajear tras heparina para evitar hematomas', color: 'green' },
+        { text: 'Inyectar más de 5 ml por vía subcutánea', color: 'red' }
+      ],
+      tutor: 'Heparinas e insulinas requieren técnica cuidadosa.',
+      explanation: 'El volumen pequeño y la ausencia de masaje reducen riesgo de hematomas y alteran poco la absorción.'
+    },
+    {
+      type: 'checklist',
+      badge: 'IV directa',
+      title: 'Inyección Intravenosa Directa',
+      instruction: 'Selecciona puntos clave.',
+      items: [
+        { text: 'Elegir vena, colocar ligadura y desinfectar', correct: true },
+        { text: 'Introducir aguja con bisel hacia arriba hasta ver reflujo de sangre', correct: true },
+        { text: 'Retirar ligadura antes de inyectar', correct: true },
+        { text: 'Inyectar siempre muy rápido sin considerar el fármaco', correct: false }
+      ],
+      tutor: 'Algunos fármacos IV requieren tiempos mínimos de administración.',
+      explanation: 'La técnica IV adecuada previene extravasación, flebitis y efectos adversos por infusión demasiado rápida.'
+    },
+    {
+      type: 'traffic',
+      badge: 'ID',
+      title: 'Intradérmica',
+      instruction: 'Marca en verde características de la inyección intradérmica.',
+      items: [
+        { text: 'Volumen máximo 0,3 ml', color: 'green' },
+        { text: 'Se realiza casi paralela a la piel, solo el bisel', color: 'green' },
+        { text: 'Debe formarse una pápula visible', color: 'green' },
+        { text: 'Se masajea la zona para dispersar el fármaco', color: 'red' }
+      ],
+      tutor: 'Útil para Mantoux y pruebas de alergia.',
+      explanation: 'La técnica intradérmica permite observar una reacción local controlada en la dermis.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Venosa periférica',
+      title: 'Canalización de Vía Periférica',
+      instruction: 'Selecciona prácticas correctas.',
+      items: [
+        { text: 'Usar calibres adecuados (18–22 en adultos)', correct: true },
+        { text: 'Preferir venas distales en manos y antebrazos al inicio', correct: true },
+        { text: 'Fijar el catéter y protegerlo con apósito transparente', correct: true },
+        { text: 'Pinchar miembros inferiores salvo indicación expresa', correct: false }
+      ],
+      tutor: 'El módulo recuerda evitar miembros inferiores por riesgo trombótico.',
+      explanation: 'Una venoclisis bien realizada facilita tratamientos y disminuye flebitis y extravasaciones.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Lavado',
+      title: 'Lavado de Manos Antes de Medicación',
+      instruction: 'Marca en verde pasos del lavado social antes de preparar medicación.',
+      items: [
+        { text: 'Retirar adornos de manos y muñecas', color: 'green' },
+        { text: 'Usar jabón, frotar espacios interdigitales y uñas', color: 'green' },
+        { text: 'Secar con toalla descartable', color: 'green' },
+        { text: 'Omitir el lavado si se usan guantes', color: 'red' }
+      ],
+      tutor: 'Los guantes no reemplazan el lavado de manos.',
+      explanation: 'El lavado reduce flora transitoria que podría contaminar medicamentos, vías y dispositivos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Documentación',
+      title: 'Registro de Medicación',
+      instruction: 'Selecciona datos que deben quedar registrados tras administrar un fármaco.',
+      items: [
+        { text: 'Nombre del fármaco, dosis, vía y hora', correct: true },
+        { text: 'Firma o identificación de quien lo administra', correct: true },
+        { text: 'Respuesta relevante del paciente (efecto, reacciones)', correct: true },
+        { text: 'Detalles de tu vida personal', correct: false }
+      ],
+      tutor: 'El registro claro permite trazabilidad y evaluación del tratamiento.',
+      explanation: 'Registrar lo administrado y la respuesta facilita ajustes de dosificación y la detección de efectos adversos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Omisión',
+      title: 'Medicamento No Administrado',
+      instruction: 'Marca en verde conductas correctas si una dosis no se administra.',
+      items: [
+        { text: 'Anotar que no se administró y el motivo (ej. rechazo, ausencia, contraindicación)', color: 'green' },
+        { text: 'Avisar al enfermero/médico cuando la omisión pueda afectar al paciente', color: 'green' },
+        { text: 'Modificar por cuenta propia el horario de las siguientes dosis', color: 'red' },
+        { text: 'No borrar ni alterar registros previos', color: 'green' }
+      ],
+      tutor: 'La omisión también es un dato clínico relevante.',
+      explanation: 'La transparencia en omisiones ayuda a reevaluar el esquema y a prevenir errores acumulativos.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
